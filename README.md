@@ -2,9 +2,9 @@
 
 The Gemini PDA boots a patched mainline Linux kernel into Debian, with a working internal display, touch input, hardware keyboard and accelerated graphics. This development port has no public installer yet. Cellular service and cameras are unavailable.
 
-## Hardware support · 19 December 2026
+## Hardware support · 20 December 2026
 
-The last recorded default kernel on 18 December was **`7.1.3-mt6797-next75`**. This table summarises device tests on that setup and identifies earlier results separately. It applies to the tested MT6797 unit. Other hardware variants remain unverified.
+The tested MT6797 unit was running **`7.1.3-mt6797-next75`** on 20 December. Other hardware variants remain unverified.
 
 | Feature | Status | What has been demonstrated |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ The last recorded default kernel on 18 December was **`7.1.3-mt6797-next75`**. T
 | GPU | Working | Panfrost renders OpenGL ES on the internal display. |
 | CPU and thermal control | Partial | Ten CPUs, frequency scaling and thermal control. Powering down the Cortex-A72 cores remains unresolved. |
 | Storage | Partial | Internal eMMC runs in HS200 mode. Resume reliability needs more work. The microSD slot needs a physical card test. |
-| Wi-Fi | Working | Connectivity requires an out-of-tree driver and firmware. The public kernel alone is insufficient. |
+| Wi-Fi | Unreliable | Earlier connections worked with an out-of-tree driver and firmware. The driver crashed while preparing a beacon on next75. The proposed fix still needs a hardware test. |
 | Bluetooth | Partial | Controller and Low Energy operations tested. Transport corruption remains open. Headset audio is unverified. |
 | USB | Partial | NCM networking works. Connected USB suspend and host storage transfers need further testing. |
 | Charging and battery | Partial | Charging and fuel-gauge readings work. Full-cycle accuracy is unverified. |
