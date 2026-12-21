@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="24" viewBox="0 0 124 24" role="img" aria-label="Offline only">
+  <style>
+    svg { color: #49556a; }
+    rect { fill: #eff2f8; stroke: #c5cedd; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #bdcae3; }
+      rect { fill: #242e3e; stroke: #46536c; }
+    }
+  </style>
+  <rect x=".5" y=".5" width="123" height="23" rx="6"/>
+  <g transform="translate(7 4)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M1.5 2.5h13v9h-13ZM8 12v2m-3 0h6M4 5l2 2-2 2m4 0h3"/>
+  </g>
+  <text x="29" y="16.5" fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold">Offline only</text>
+</svg>

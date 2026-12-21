@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="24" viewBox="0 0 124 24" role="img" aria-label="Detected">
+  <style>
+    svg { color: #0b6570; }
+    rect { fill: #def7f9; stroke: #91d3d8; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #77d8de; }
+      rect { fill: #0c3036; stroke: #245761; }
+    }
+  </style>
+  <rect x=".5" y=".5" width="123" height="23" rx="6"/>
+  <g transform="translate(7 4)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M1 8Q8-2 15 8Q8 18 1 8ZM10 8a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/>
+  </g>
+  <text x="29" y="16.5" fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold">Detected</text>
+</svg>
