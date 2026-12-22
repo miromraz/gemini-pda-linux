@@ -40,8 +40,8 @@ On 22 December 2026 **`7.4.0-mt6797-g15`** became the default. Video decoding an
 | Keyboard layout | ![Worked earlier] | next75 | All 52 keymap entries matched the reference. The check compared the layout without physically pressing every key. |
 | Keyboard wake | ![Unverified] | — | Earlier working input used polling. Interrupt-driven typing and wake from the keyboard need physical confirmation. |
 | Power key | ![Partial] | g15 | The key is reported correctly. Long-press shutdown and waking from sleep still need a finger on the button. |
-| Lid | ![Partial] | g15 | Closing the lid turns the screen off. In Plasma it came back only after a key press. An updated lid service fixed that in six simulated openings. The physical lid needs a repeat. |
-| Haptics | ![Partial] | g15 | The motion sensor measured the motor shaking the device. Nobody has confirmed how it feels. |
+| Lid | ![Working] | g15 | Closing the lid turns the screen off and opening it turns the screen back on. A person confirmed both. In Plasma this needs the updated lid service. Waking from sleep by opening the lid is untested. |
+| Haptics | ![Working] | g15 | A person confirmed the vibration. The motion sensor also measured it. |
 | Back LEDs | ![Working] | g15 | All six RGB LEDs on the back lit up in red, green, blue and white. A person confirmed the colors by eye. |
 | Notification light | ![Unverified] | — | No desktop notification has driven the back LEDs yet. |
 | HDMI | ![Detected] | Earlier trial | Earlier driver work reached probing. An adapter, external monitor and audio sink are needed to verify output. |
