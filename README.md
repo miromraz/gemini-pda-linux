@@ -1,6 +1,6 @@
 # Debian on the Planet Computers Gemini PDA
 
-The **MediaTek MT6797** Gemini boots to the SDDM sign-in screen on its own display. Wi-Fi, Bluetooth, accelerated graphics, hardware video and suspend work on Linux 7.4. The internal camera streams, but nobody has taken a well-lit photo with it yet. The last physical typing test was on 7.1.3. **There’s no cellular service.**
+The **MediaTek MT6797** Gemini boots to the SDDM sign-in screen on its own display. Wi-Fi, Bluetooth, accelerated graphics, hardware video and suspend work on Linux 7.4. The internal camera streams, but nobody has taken a well-lit photo with it yet. The keyboard, touchscreen and speaker passed a check by hand. **There’s no cellular service.**
 
 This repo documents a development unit. There’s no installer or recovery image. [Read the recovery notes](#installation-and-recovery) before changing either bootloader stage.
 
@@ -12,9 +12,9 @@ The default extlinux entry starts `7.4.0-mt6797-g15`. Keep `7.4.0-mt6797-review6
 
 | Feature | Support&nbsp;on&nbsp;Linux | What works on this Gemini |
 | --- | --- | --- |
-| Physical keyboard | ![Worked earlier] | Typing worked with polling on next22. All 52 keymap entries matched the reference on next75. |
+| Physical keyboard | ![Working] | A person typed on g15. All 52 keymap entries matched the reference on next75. |
 | Keyboard and lid wake | ![Unverified] | No confirmed wake from a keypress or from opening the lid. |
-| Touchscreen | ![Worked earlier] | A physical tap registered on next22. Touch after wake still needs testing. |
+| Touchscreen | ![Working] | The screen responded to taps on g15. Touch after wake still needs testing. |
 | Login screen | ![Working] | KWin ran the SDDM greeter on the internal display. |
 | Plasma desktop | ![Working] | Signing in works and the desktop is drawn by the GPU. Daily use has not been tried. |
 | Mali-T880 graphics | ![Working] | Panfrost draws 54 fps on the panel, scales its clock with the load and switches off at idle. |
@@ -24,7 +24,7 @@ The default extlinux entry starts `7.4.0-mt6797-g15`. Keep `7.4.0-mt6797-review6
 | USB networking | ![Working] | The connection survives sleep with the cable connected. |
 | Bluetooth | ![Working] | Pairing worked and 57 one-megabyte transfers arrived intact. Headset audio is untested. |
 | Main microphone | ![Working] | Recording works and continues across sleep. |
-| Speaker | ![Partial] | Playback runs correctly with silence, also across sleep. The last listening check was in October. |
+| Speaker | ![Working] | A person heard sound on g15. Playback also continues across sleep. |
 | Suspend-to-idle | ![Working] | Twenty consecutive sleep cycles passed with storage, display, Wi-Fi and USB checked each time. |
 | Charger on wake | ![Working] | The charger stays readable after wake. |
 | Calls, SMS and data | ![Unavailable] | ModemManager found no modem. |

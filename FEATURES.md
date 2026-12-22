@@ -35,13 +35,13 @@ On 22 December 2026 **`7.4.0-mt6797-g15`** became the default. Video decoding an
 | --- | --- | --- | --- |
 | Internal display | ![Partial] | g15 | The 1080 × 2160 panel shows the greeter at about 54 Hz. The mode asks for 57 Hz. |
 | Brightness | ![Working] | g15 | The brightness range and blanking passed the register-level checks. Battery drain rises with the level. Nobody judged the panel by eye. |
-| Touch input | ![Worked earlier] | next22 | The NT36772 touchscreen registered a physical tap on next22. Current alignment and multitouch after wake remain open. |
-| Physical keyboard | ![Worked earlier] | next22 / next75 | Typing worked with polling on next22. Physical typing on 7.4 remains unverified. |
+| Touch input | ![Working] | g15 | A person tapped around the screen and it responded. Multitouch and touch after wake remain open. |
+| Physical keyboard | ![Working] | g15 | A person typed on it without trouble. Not every key was pressed. |
 | Keyboard layout | ![Worked earlier] | next75 | All 52 keymap entries matched the reference. The check compared the layout without physically pressing every key. |
 | Keyboard wake | ![Unverified] | — | Earlier working input used polling. Interrupt-driven typing and wake from the keyboard need physical confirmation. |
 | Power key | ![Partial] | g15 | The key is reported correctly. Long-press shutdown and waking from sleep still need a finger on the button. |
-| Lid | ![Unverified] | — | No confirmed close event, screen blanking or wake on opening. |
-| Haptics | ![Unverified] | — | No physical vibration confirmed on the tested setup. |
+| Lid | ![Partial] | g15 | Closing the lid turns the screen off. In Plasma it came back only after a key press. An updated lid service fixed that in six simulated openings. The physical lid needs a repeat. |
+| Haptics | ![Partial] | g15 | The motion sensor measured the motor shaking the device. Nobody has confirmed how it feels. |
 | Back LEDs | ![Working] | g15 | All six RGB LEDs on the back lit up in red, green, blue and white. A person confirmed the colors by eye. |
 | Notification light | ![Unverified] | — | No desktop notification has driven the back LEDs yet. |
 | HDMI | ![Detected] | Earlier trial | Earlier driver work reached probing. An adapter, external monitor and audio sink are needed to verify output. |
@@ -101,7 +101,7 @@ These counts refer to comparisons against reference software on a build host. Th
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Speaker | ![Partial] | g15 | Playback through PipeWire and ALSA ran correctly with silence, also across suspend. The last listening check was in October. |
+| Speaker | ![Working] | g15 | A person heard sound. Playback also continued across suspend. Left and right were not compared. |
 | Earpiece | ![Partial] | g15 | The receiver route and desktop profile passed 46 silent checks. Audible speech remains unverified. |
 | Main microphone capture | ![Working] | g15 | Recording works through PipeWire and ALSA. |
 | Speech quality | ![Unverified] | review6 | The microphone returned varying samples. No listening test established intelligibility. |

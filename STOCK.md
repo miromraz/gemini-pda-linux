@@ -24,11 +24,11 @@
 | A72 clock reporting | A [vendor-derived 3.18 helper](https://github.com/gemian/gemini-linux-kernel-3.18/blob/8cfe6596a503612e3332d9c26e292a19525a7f07/drivers/misc/mediatek/base/power/mt6797/mt_idvfs.c#L1039-L1110) returns a scaled percentage on one active-iDVFS path where callers expect MHz. | A Linux diagnostic reports percentage and derived frequency separately. Its hardware run observed iDVFS disabled. | **Reporting issue in source.** The active branch was not reproduced on stock. This does not show slower hardware. |
 | GPU | Planet lists Mali-T880 MP4 at 875 MHz on the X27 model. | Panfrost reaches 900 MHz and switches off at idle on g15. | Different reference points. Neither a speedup nor an overclock follows from those numbers alone. |
 | Sleep | The vendor suspend path expects the big cores offline. | g15 passed 20 suspend-to-idle cycles, and ten more with USB connected. | Full ten-core power-down and matched idle drain remain open. |
-| Keyboard | Vendor driver uses interrupt-driven scanning. | Polling worked. All 52 keymap entries matched the reference on next75. | **Layout matches.** Keyboard wake and interrupt operation remain open. |
+| Keyboard | Vendor driver uses interrupt-driven scanning. | Typing works on g15. All 52 keymap entries matched the reference on next75. | **Layout matches.** Keyboard wake and interrupt operation remain open. |
 | Magnetometer | The listing includes a magnetic sensor. | No usable compass identified on this unit. | Hardware variation or driver gap remains unresolved. |
 | USB | Planet lists two Type-C ports and OTG. | USB networking survives sleep. A drive enumerated on an earlier build. | No verified storage transfer or role switching on g15. |
 | Cellular | SIM and eSIM on the 4G variant only. | No modem appeared in ModemManager. | Linux lacks service. Wi-Fi-only models should be excluded from this test. |
 | Connectivity | The 4G model lists Wi-Fi, Bluetooth and assisted GPS. | Wi-Fi and Bluetooth transfers work. GNSS tracks satellites indoors without a fix. | No paired speed, range or time-to-fix measurements. |
-| Audio | Planet lists stereo speakers. | Earlier speaker playback and current microphone capture worked. | No independent left/right listening check on g15. |
+| Audio | Planet lists stereo speakers. | Speaker playback and microphone capture work on g15. | No independent left/right listening check on g15. |
 
 These notes use device observations, offline comparisons and source review with AI assistance. Reference inputs, tuning and proprietary data are excluded.
