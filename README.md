@@ -1,12 +1,12 @@
 # Debian on the Planet Computers Gemini PDA
 
-The **MediaTek MT6797** Gemini boots to the SDDM sign-in screen on its own display. Wi-Fi and accelerated graphics work on Linux 7.4. The last physical typing test was on 7.1.3. **There’s no cellular service or camera capture.**
+The **MediaTek MT6797** Gemini boots to the SDDM sign-in screen on its own display. Wi-Fi, Bluetooth, accelerated graphics, hardware video and suspend work on Linux 7.4. The internal camera streams, but nobody has taken a well-lit photo with it yet. The last physical typing test was on 7.1.3. **There’s no cellular service.**
 
 This repo documents a development unit. There’s no installer or recovery image. [Read the recovery notes](#installation-and-recovery) before changing either bootloader stage.
 
-## Hardware support · 21 December 2026
+## Hardware support · 22 December 2026
 
-The default extlinux entry starts `7.4.0-mt6797-review6`. Keep `7.1.3-mt6797-next75` as the fallback.
+The default extlinux entry starts `7.4.0-mt6797-g15`. Keep `7.4.0-mt6797-review6` and `7.1.3-mt6797-next75` as fallbacks.
 
 [All hardware tests](FEATURES.md) · [Keyboard and display](FEATURES.md#screen-and-keyboard) · [Cameras](#cameras) · [MT6797](FEATURES.md#processor-and-buses) · [Stock Android](STOCK.md) · [Status key](FEATURES.md#stage-definitions)
 
@@ -16,19 +16,19 @@ The default extlinux entry starts `7.4.0-mt6797-review6`. Keep `7.1.3-mt6797-nex
 | Keyboard and lid wake | ![Unverified] | No confirmed wake from a keypress or from opening the lid. |
 | Touchscreen | ![Worked earlier] | A physical tap registered on next22. Touch after wake still needs testing. |
 | Login screen | ![Working] | KWin ran the SDDM greeter on the internal display. |
-| Plasma desktop | ![Unverified] | The test stopped before signing in. |
-| Mali-T880 graphics | ![Working] | Panfrost rendered the expected OpenGL ES pixels before and after wake. |
-| H.264 decoding | ![Working] | Hardware decoding matched software for all 60 frames at 640 × 480. |
-| CPU power management | ![Partial] | All ten cores came online. Powering down the two Cortex-A72 cores is still a problem. |
-| Wi-Fi startup | ![Partial] | A retry recovered from a firmware error. The earlier next75 crash while preparing a beacon is still unexplained. |
-| USB networking | ![Working] | Both wake tests restored the connection after deliberately disconnecting USB networking for sleep. |
-| Bluetooth | ![Partial] | Earlier builds scanned and advertised over Bluetooth LE. Data corruption and headset audio still need work. |
-| Main microphone | ![Working] | Restoring the missing audio route produced two 48,000-sample recordings. A package update can overwrite the fix. |
-| Speaker | ![Partial] | Playback worked in October. The review6 test used silence. |
-| Suspend-to-idle | ![Partial] | Two alarms woke the Gemini. The second cycle reported inconsistent elapsed time. |
-| Charger on wake | ![Fault] | The driver queried the charger while its I²C bus was asleep. The reading worked again afterward. |
+| Plasma desktop | ![Working] | Signing in works and the desktop is drawn by the GPU. Daily use has not been tried. |
+| Mali-T880 graphics | ![Working] | Panfrost draws 54 fps on the panel, scales its clock with the load and switches off at idle. |
+| Video decoding | ![Working] | H.264, HEVC, VP8 and VP9 matched software. Short 4K clips decode at 30 to 50 fps. |
+| CPU power management | ![Partial] | All ten cores and three frequency policies work. Powering down the two Cortex-A72 cores is still a problem. |
+| Wi-Fi | ![Working] | Wi-Fi connects at boot with power saving on and returns after sleep. |
+| USB networking | ![Working] | The connection survives sleep with the cable connected. |
+| Bluetooth | ![Working] | Pairing worked and 57 one-megabyte transfers arrived intact. Headset audio is untested. |
+| Main microphone | ![Working] | Recording works and continues across sleep. |
+| Speaker | ![Partial] | Playback runs correctly with silence, also across sleep. The last listening check was in October. |
+| Suspend-to-idle | ![Working] | Twenty consecutive sleep cycles passed with storage, display, Wi-Fi and USB checked each time. |
+| Charger on wake | ![Working] | The charger stays readable after wake. |
 | Calls, SMS and data | ![Unavailable] | ModemManager found no modem. |
-| Cameras | ![Unavailable] | Linux exposes no capture device for the internal 5 MP camera. This unit lacks the optional external module. |
+| Cameras | ![Partial] | The internal 5 MP camera takes photos and records 720p video through a patched libcamera. It has only been tried in a dark room. This unit lacks the optional external module. |
 
 ### How the keyboard differs from Android
 
@@ -36,27 +36,27 @@ The [Android driver](STOCK.md#soc-and-board) waits for an interrupt. The Linux b
 
 ## Cameras
 
-**0 of 3 stock camera functions demonstrated on this Gemini (0%).** Debian on review6 exposes no camera to libcamera. The next useful result would be a single raw frame from the internal sensor.
+**1.5 of 3 stock camera functions demonstrated on this Gemini (50%).** All three run on the hardware. Each counts half because the room was dark and nobody has judged a picture. The next useful result is one photo in daylight.
 
 [Planet lists a 5 MP internal camera](https://store.planetcom.co.uk/collections/devices/products/gemini-pda-1). A [review of the Android camera](https://www.coolsmartphone.com/2018/06/12/gemini-from-planet-computers-review/) includes a front-camera video. The optional external 5 MP module was absent on this unit, so it’s outside the estimate.
 
 | Stock function | Points | Linux result |
 | --- | ---: | --- |
-| Live viewfinder | 0 | No video capture device for the SP5509 front sensor. |
-| 5 MP photo | 0 | The reference mode is 2592 × 1944. No sensor frame or JPEG. |
-| 720p recording | 0 | No frames to send to an encoder. The H.264 decoder test used an existing file. |
+| Live viewfinder | 0.5 | 1280 × 720 at 30 fps through PipeWire and GStreamer. |
+| 5 MP photo | 0.5 | 2592 × 1944 JPEG files from the hardware encoder. |
+| 720p recording | 0.5 | A 10-second H.264 file at 30 fps from the hardware encoder. No sound track yet. |
 
-Each function earns a point for a complete result on review6 or half for partial operation on hardware. Host tests and unbooted drivers earn no points. HDR, autofocus and night modes have no confirmed stock baseline for this module. The sensor model assumes a fixed lens.
+Each function earns a point for a complete result on g15 or half for partial operation on hardware. Host tests and unbooted drivers earn no points. HDR, autofocus and night modes have no confirmed stock baseline for this module. The sensor model assumes a fixed lens.
 
 ### What has run so far
 
 | Stage | Support&nbsp;on&nbsp;Linux | Result |
 | --- | --- | --- |
-| SP5509 and sensor interface (SENINF) | ![Offline only] | A separate next75 build includes receiver work. It hasn’t booted on this handset. |
-| Raw DMA (CAMSV) | ![Offline only] | No completed buffer or measured row layout. |
-| First ISP pass (CAM_A) | ![Offline only] | The driver built. No live frame timing or metering statistics. |
-| Second pass (DIP) | ![Offline only] | Software matched 6,000 selected reference outputs. No jobs ran on the hardware. |
-| Exposure, white balance and flicker | ![Offline only] | 1,580 exposure replays, 1,080 white balance cases and 1,950 flicker cases matched the reference. |
+| Hi-556 sensor and interface (SENINF) | ![Working] | The sensor identifies itself as Hi-556. The receiver delivers consecutive frames. |
+| Raw DMA (CAMSV) | ![Working] | Raw frames arrive in sequence and the sensor test bars are correct. |
+| First ISP pass (CAM_A) | ![Working] | Live frames with metering statistics. A rare damaged first frame is marked as bad. |
+| Second pass (DIP) | ![Working] | Ten hardware checks against the reference passed. It processes every live frame. |
+| Exposure, white balance and flicker | ![Partial] | Automatic exposure settles on the device in a dark room. The algorithms matched 4,610 reference cases offline. |
 | Shading, color and effects | ![Offline only] | The host checked shading tables, 2,496 color cases and 2,682 effect cases. |
 | Denoising and frame blending | ![Unverified] | No live sequence to compare with Android. |
 
@@ -66,7 +66,7 @@ Each function earns a point for a complete result on review6 or half for partial
 
 A watchdog test returned the Gemini to next75 before the upgrade. Whether it can do that automatically if the new default hangs is still unknown.
 
-- **Linux** · [Source for the recorded next75 kernel](https://github.com/miromraz/linux/tree/d8129aa8de8c43bf5c98d99f645a5bbb6df934ed). The suffix identifies a local build. Its device support includes downstream patches.
+- **Linux** · [Source for the recorded next75 kernel](https://github.com/miromraz/linux/tree/d8129aa8de8c43bf5c98d99f645a5bbb6df934ed). The suffix identifies a local build. Its device support includes downstream patches. The 7.4 source behind g15 is not published yet.
 - **U-Boot** · [Two-stage review candidate](https://github.com/miromraz/u-boot/tree/cd8971e835607c1971eebb20c5a50bf02fb37e4a) based on [U-Boot next](https://github.com/u-boot/u-boot/commit/b322dc679d72bbfb5c7fb2690ef198c880054a66). Both stages compiled. The new pair has yet to boot on the device.
 - **Build from source** · Follow the [Gemini cross-build instructions](https://github.com/miromraz/mobile-linux/blob/main/verification/README.md#gemini-pda) to build the two U-Boot stages. Compare their configurations and device trees against the [recorded checksums](https://github.com/miromraz/mobile-linux/blob/main/verification/SHA256SUMS). Binary hashes can vary with build metadata.
 
