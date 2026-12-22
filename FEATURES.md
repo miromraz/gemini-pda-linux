@@ -42,7 +42,8 @@ On 22 December 2026 **`7.4.0-mt6797-g15`** became the default. Video decoding an
 | Power key | ![Partial] | g15 | The key is reported correctly. Long-press shutdown and waking from sleep still need a finger on the button. |
 | Lid | ![Unverified] | — | No confirmed close event, screen blanking or wake on opening. |
 | Haptics | ![Unverified] | — | No physical vibration confirmed on the tested setup. |
-| Notification LEDs | ![Unverified] | — | No confirmed visible pattern under desktop notification control. |
+| Back LEDs | ![Working] | g15 | All six RGB LEDs on the back lit up in red, green, blue and white. A person confirmed the colors by eye. |
+| Notification light | ![Unverified] | — | No desktop notification has driven the back LEDs yet. |
 | HDMI | ![Detected] | Earlier trial | Earlier driver work reached probing. An adapter, external monitor and audio sink are needed to verify output. |
 
 ## Graphics and media
